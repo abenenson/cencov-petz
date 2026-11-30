@@ -1,6 +1,7 @@
 import CencovPetz.CencovSplitPoint
 import CencovPetz.ContinuousExtension
 import CencovPetz.FisherContinuity
+import CencovPetz.MonotoneMetricContinuity
 import CencovPetz.RationalDensity
 
 /-
@@ -13,18 +14,12 @@ Authors: Adam Benenson
 /-!
 # `CencovPetz.CencovFinite`
 
-The finite/discrete Čencov (Chentsov) uniqueness theorem under continuity hypotheses.
+The finite Čencov uniqueness theorem. Splitting establishes the identity with a scalar multiple of
+Fisher at rational points. Continuity and density extend the identity to every point.
 
-In the purely algebraic part of the argument, one proves the scalar-multiple identity on:
-1. the uniform point;
-2. all common-denominator (“rational”) points via splitting.
+## Main results
 
-This file provides the final topological step: since rational points are dense and Fisher is
-continuous, any *continuous* monotone metric family coincides everywhere with a fixed scalar
-multiple of Fisher.
-
-## Main result
-
+- `CencovPetz.MonotoneMetricFamily.eq_smul_fisher`
 - `CencovPetz.MonotoneMetricFamily.eq_smul_fisher_of_continuous`
 -/
 
@@ -33,6 +28,8 @@ open scoped BigOperators
 
 namespace MonotoneMetricFamily
 
+/-- Finite Čencov uniqueness on an alphabet with two distinct elements, given continuity of
+the family's metric evaluations. -/
 theorem eq_smul_fisher_of_continuous (G : MonotoneMetricFamily)
     {α : Type} [Fintype α] [Nonempty α]
     {a0 a1 : α} (ha01 : a0 ≠ a1)
@@ -57,6 +54,29 @@ theorem eq_smul_fisher_of_continuous (G : MonotoneMetricFamily)
       (f := fun p u v => G.g (α := α) p u v)
       (g := fun p u v => c * fisherBilin p u v)
       hG hF hEqOn)
+
+/-- A finite monotone metric family is a constant multiple of Fisher on every finite alphabet
+in `Type`. The scalar is determined on the uniform two-point simplex. On a subsingleton alphabet
+the tangent space is zero. -/
+theorem eq_smul_fisher (G : MonotoneMetricFamily)
+    {α : Type} [Fintype α] (p : Simplex α) (u v : tangentSpace (α := α)) :
+    G.g p u v = (uniformScalar G 2 (by decide)) * fisherBilin p u v := by
+  classical
+  by_cases h : Nontrivial α
+  · letI := h
+    obtain ⟨a, b, hab⟩ := exists_pair_ne α
+    exact G.eq_smul_fisher_of_continuous hab (G.continuous_g_apply) p u v
+  · haveI : Subsingleton α := not_nontrivial_iff_subsingleton.mp h
+    have hu : u = 0 := by
+      apply Subtype.ext
+      funext a
+      have hsum := (tangentSpace.mem_iff (α := α)).mp u.property
+      change (u : α → ℝ) a = 0
+      rw [← hsum]
+      symm
+      exact Finset.sum_eq_single a
+        (fun b _ hba => (hba (Subsingleton.elim b a)).elim) (by simp)
+    simp [hu]
 
 end MonotoneMetricFamily
 end CencovPetz

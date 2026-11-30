@@ -1,7 +1,7 @@
 # Finite Čencov–Petz Overview
 
 This project formalizes the finite/discrete Čencov–Petz uniqueness theorem:
-a continuous metric family on finite probability simplexes that is monotone under Markov
+a metric family on finite open probability simplexes that is monotone under Markov
 morphisms is a scalar multiple of the Fisher information metric.
 
 ## Organization
@@ -11,10 +11,13 @@ The development is organized in reusable pieces:
 1. finite-simplex and tangent-space API,
 2. Fisher bilinear form and continuity lemmas,
 3. Markov morphisms, sufficient statistics, splitting, and replication maps,
-4. rational-point density and continuity extension,
-5. the finite Čencov theorem.
+4. automatic continuity of monotone metrics in the base point,
+5. the finite Čencov theorem by rational-point density.
 
-This ordering separates generally useful probability-simplex infrastructure from the final theorem.
+Import `CencovPetz.MonotoneMetricContinuity` for automatic continuity in any universe.
+The final theorem `MonotoneMetricFamily.eq_smul_fisher` compares every finite alphabet
+in `Type` to the uniform two-point simplex. On an empty alphabet there is no simplex
+point, and on a singleton alphabet the tangent space is zero.
 
 ## Verification
 

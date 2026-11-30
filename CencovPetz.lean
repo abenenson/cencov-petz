@@ -6,6 +6,7 @@ import CencovPetz.FisherContinuity
 import CencovPetz.LeftInverseIsometry
 import CencovPetz.MarkovMorphism
 import CencovPetz.MonotoneMetric
+import CencovPetz.MonotoneMetricContinuity
 import CencovPetz.PermutationInvariance
 import CencovPetz.PermutationInvariantBilinForm
 import CencovPetz.RationalDensity

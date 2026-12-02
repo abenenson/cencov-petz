@@ -29,8 +29,15 @@ EOF
 (
   cd docbuild
   MATHLIB_NO_CACHE_ON_UPDATE=1 lake update "$package"
-  # Limit the concurrent documentation jobs and their Git source lookups.
-  LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}" lake build "$library:docs"
+  source_uri_targets=()
+  if [[ ${DOCGEN_SRC:-github} == github ]]; then
+    # Register the package source lookups before doc-gen4 schedules module docs.
+    for source_package in "$package" mathlib batteries Qq aesop proofwidgets \
+        importGraph LeanSearchClient plausible; do
+      source_uri_targets+=("@$source_package:srcUri.github")
+    done
+  fi
+  LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}" lake build "${source_uri_targets[@]}" "$library:docs"
 )
 
 mkdir -p public-docs/docs

@@ -29,7 +29,8 @@ EOF
 (
   cd docbuild
   MATHLIB_NO_CACHE_ON_UPDATE=1 lake update "$package"
-  lake build "$library:docs"
+  # Limit the concurrent documentation jobs and their Git source lookups.
+  LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}" lake build "$library:docs"
 )
 
 mkdir -p public-docs/docs

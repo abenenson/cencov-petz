@@ -1,14 +1,12 @@
 # cencov-petz
 
-[![Lean Action CI](https://github.com/abenenson/cencov-petz/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/abenenson/cencov-petz/actions/workflows/lean_action_ci.yml)
-
 Lean 4 proof of the **finite Čencov–Petz uniqueness theorem**. A family of metrics on finite
 open probability simplices that contracts under all Markov morphisms is one common scalar
 multiple of the Fisher information metric.
 
 This is the finite/discrete case of the Čencov–Petz characterisation: the Fisher information metric is the unique (up to scale) Riemannian metric on the space of probability distributions monotone under Markov morphisms.
 
-> **Build status:** Verified on Lean v4.29.1 with Mathlib. Zero sorries.
+> **Compatibility:** This branch targets Lean v4.35.0 and Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The public library entry point remains `import CencovPetz`. Lean v4.29.1 users can use the [main branch](https://github.com/abenenson/cencov-petz/tree/main).
 
 ## Main results
 

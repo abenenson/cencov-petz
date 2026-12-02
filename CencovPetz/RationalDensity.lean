@@ -255,8 +255,8 @@ private lemma tendsto_approx (p : Simplex α) :
     Filter.Tendsto (fun n : ℕ => approx (p := p) n) Filter.atTop (𝓝 p) := by
   -- Unfold the induced topology on `Simplex α`.
   -- `nhds_induced` turns the goal into convergence of coordinates.
-  rw [nhds_induced]
-  simpa [Function.comp] using (tendsto_approx_p (p := p))
+  rw [nhds_induced, Filter.tendsto_comap_iff]
+  exact tendsto_approx_p (p := p)
 
 lemma dense_setOf_isRational : Dense {p : Simplex α | IsRational (α := α) p} := by
   classical

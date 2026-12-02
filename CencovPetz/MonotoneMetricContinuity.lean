@@ -92,7 +92,7 @@ private theorem continuous_diagonal (G : MonotoneMetricFamily.{u})
     linarith
   have hCcont : Continuous C := by
     apply continuous_const.add
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro a _
     have he := Simplex.continuous_eval (α := α) a
     unfold term

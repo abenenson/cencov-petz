@@ -25,7 +25,7 @@ namespace TangentFin
 
 namespace Bilin
 
-  open Basis
+  open _root_.CencovPetz.TangentFin.Basis
   
   variable {n : ℕ} (G : MonotoneMetricFamily) [Nonempty (Fin n)]
 
@@ -76,7 +76,7 @@ namespace Bilin
         (B (G := G) (n := n) (dij (n := n) i0 i1) (dij (n := n) i0 i1) /
             (2 * (Fintype.card (Fin n) : ℝ))) • fisherBilin (Simplex.uniform (α := Fin n)) := by
     classical
-    haveI : Nonempty (Fin n) := ⟨i0⟩
+    have : Nonempty (Fin n) := ⟨i0⟩
     -- Set the scalar `c` from the `dij` self-pairing.
     set c : ℝ := B (G := G) (n := n) (dij (n := n) i0 i1) (dij (n := n) i0 i1) with hc
     have hcard_ne : (Fintype.card (Fin n) : ℝ) ≠ 0 := by

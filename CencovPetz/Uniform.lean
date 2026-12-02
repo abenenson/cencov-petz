@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-
 Copyright (c) 2026 Adam Benenson. All rights reserved.

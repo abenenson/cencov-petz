@@ -1,6 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.Data.Real.Hom
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
 /-
 Copyright (c) 2026 Adam Benenson. All rights reserved.

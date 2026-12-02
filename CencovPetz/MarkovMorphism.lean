@@ -221,11 +221,11 @@ theorem fisherBilin_pushforward_le_of_markovMorphism (κ : MarkovMorphism α β)
           ≤ (∑ a : α, (((u : α → ℝ) a) ^ 2) / p.p a * κ.K a b) * (∑ a : α, p.p a * κ.K a b) := by
       -- Use the finset lemma on `Finset.univ`.
       simpa using
-        (Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul (s := (Finset.univ : Finset α))
+        (Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul (s := (Finset.univ : Finset α))
           (r := fun a => (u : α → ℝ) a * κ.K a b)
           (f := fun a => (((u : α → ℝ) a) ^ 2) / p.p a * κ.K a b)
           (g := fun a => p.p a * κ.K a b)
-          (hf := fun a _ => hf a) (hg := fun a _ => hg a) (ht := fun a _ => ht a))
+          (hf := fun a _ => hf a) (hg := fun a _ => hg a) ((fun a _ => (ht a).le)))
     have hden_pos : 0 < ∑ a : α, p.p a * κ.K a b := by
       rcases κ.col_pos b with ⟨a0, ha0⟩
       have h_nonneg' : ∀ a : α, 0 ≤ p.p a * κ.K a b := hg

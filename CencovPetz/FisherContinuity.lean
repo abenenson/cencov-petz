@@ -47,7 +47,7 @@ lemma continuous_fisherBilin_apply (u v : tangentSpace (α := α)) :
       Continuous fun p : Simplex α =>
         ∑ a : α, ((u : α → ℝ) a) * ((v : α → ℝ) a) / p.p a := by
     simpa using
-      (continuous_finset_sum (s := (Finset.univ : Finset α))
+      (continuous_finsetSum (s := (Finset.univ : Finset α))
         (f := fun a (p : Simplex α) => ((u : α → ℝ) a) * ((v : α → ℝ) a) / p.p a)
         (by
           intro a ha

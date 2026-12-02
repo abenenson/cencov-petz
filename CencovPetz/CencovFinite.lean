@@ -44,7 +44,7 @@ theorem eq_smul_fisher_of_continuous (G : MonotoneMetricFamily)
   have hF : ∀ u v : tangentSpace (α := α),
       Continuous fun p : Simplex α => c * fisherBilin p u v := by
     intro u v
-    simpa [c] using (continuous_const.mul (Simplex.continuous_fisherBilin_apply (α := α) u v))
+    exact continuous_const.mul (Simplex.continuous_fisherBilin_apply (α := α) u v)
   have hEqOn : ∀ p ∈ s, ∀ u v : tangentSpace (α := α),
       G.g (α := α) p u v = c * fisherBilin p u v := by
     intro p hp u v
@@ -63,10 +63,10 @@ theorem eq_smul_fisher (G : MonotoneMetricFamily)
     G.g p u v = (uniformScalar G 2 (by decide)) * fisherBilin p u v := by
   classical
   by_cases h : Nontrivial α
-  · letI := h
+  · let := h
     obtain ⟨a, b, hab⟩ := exists_pair_ne α
     exact G.eq_smul_fisher_of_continuous hab (G.continuous_g_apply) p u v
-  · haveI : Subsingleton α := not_nontrivial_iff_subsingleton.mp h
+  · have : Subsingleton α := not_nontrivial_iff_subsingleton.mp h
     have hu : u = 0 := by
       apply Subtype.ext
       funext a
